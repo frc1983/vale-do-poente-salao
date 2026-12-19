@@ -70,7 +70,7 @@ svg.sol{display:block;width:100%;height:auto;max-width:20px}
 
 /* Painel do dia */
 .side{display:grid;gap:16px}
-.det{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 1px 0 var(--line)}
+.det{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 1px 0 var(--line);scroll-margin-top:12px}
 .det h2{margin:0 0 4px;font-size:20px;font-weight:800;letter-spacing:-.01em}
 .vazio-msg{margin:0;color:var(--mut)}
 .slot{display:grid;grid-template-columns:36px 1fr;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
@@ -238,7 +238,13 @@ function render(){
     h+=`<button class="day${data===hoje?' hoje':''}${data<hoje?' passou':''}" data-d="${data}" aria-pressed="${data===sel}" aria-label="${label}"><span class="n">${d}</span><span class="s">${sol('12',o12)}${sol('18',o18)}</span></button>`;
   }
   $('grid').innerHTML=h;
-  $('grid').querySelectorAll('button.day').forEach(b=>b.onclick=()=>{sel=b.dataset.d;render();});
+  $('grid').querySelectorAll('button.day').forEach(b=>b.onclick=()=>{
+    sel=b.dataset.d;render();
+    if(matchMedia('(max-width:859px)').matches){
+      const reduz=matchMedia('(prefers-reduced-motion:reduce)').matches;
+      $('det').scrollIntoView({behavior:reduz?'auto':'smooth',block:'start'});
+    }
+  });
   detalhe();
 }
 
