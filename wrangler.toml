@@ -1,0 +1,8 @@
+name = "vale-do-poente"
+pages_build_output_dir = "public"
+compatibility_date = "2024-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "salao"
+database_id = "COLE-O-ID-AQUI"
