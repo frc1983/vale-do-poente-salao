@@ -3,73 +3,183 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Salão de Festas</title>
+<meta name="theme-color" content="#2a2f63">
+<title>Salão de festas | Vale do Poente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f4ef;--ink:#1f2a24;--mut:#6b756f;--ok:#2f7d5b;--busy:#b4442f;--card:#fff;--line:#e3dfd5;--warn:#fff4d6}
+:root{
+  --ink:#1d2147; --dusk:#2a2f63; --mist:#eef0f7; --card:#fff; --line:#d9ddec;
+  --mut:#575d82; --rose:#d9455f; --rose-ink:#a8243d; --gold:#f0b43c;
+  --font:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-header{max-width:560px;margin:0 auto;padding:16px 12px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-h1{font-size:20px;margin:0}
-main{max-width:560px;margin:0 auto;padding:0 12px 40px}
-button{font:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer;color:inherit}
-button.pri{background:var(--ok);color:#fff;border-color:var(--ok)}
-button.del{color:var(--busy);border-color:var(--busy)}
-.aviso{background:var(--warn);border:1px solid #ecd9a0;border-radius:10px;padding:10px 12px;font-size:14px;margin:4px 0 12px}
-.nav{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
-.nav strong{font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.dow{font-size:12px;color:var(--mut);text-align:center}
-.day{background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:64px;padding:4px;font-size:13px;display:flex;flex-direction:column;gap:3px;align-items:stretch;text-align:left}
-.day.vazio{visibility:hidden}
-.day.hoje{border-color:var(--ink)}
-.day.sel{outline:2px solid var(--ok)}
-.day.passou{opacity:.5}
-.chip{font-size:11px;border-radius:5px;padding:1px 3px;text-align:center;background:#e6f2ec;color:var(--ok)}
-.chip.busy{background:var(--busy);color:#fff}
-#det{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
-#det h2{font-size:16px;margin:0 0 8px}
-.slot{padding:10px 0;border-top:1px solid var(--line)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16px/1.45 var(--font);color:var(--ink);background:var(--mist)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* Cabeçalho */
+.top{background:var(--dusk);color:#fff}
+.top-in{max-width:960px;margin:0 auto;padding:18px 16px 20px;display:flex;align-items:center;gap:12px}
+.logo{flex:none;width:44px;height:44px}
+.titles{flex:1;min-width:0}
+h1{margin:0;font-weight:800;font-size:26px;line-height:1.05;letter-spacing:-.02em;font-variation-settings:"opsz" 48}
+.cond{margin:3px 0 0;font-size:14px;color:#c9cdf0}
+.btn-sind{border:1.5px solid #8f95d6;background:transparent;color:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px}
+.btn-sind[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+/* Corpo */
+main{max-width:960px;margin:0 auto;padding:16px 16px 48px;display:grid;gap:16px}
+@media (min-width:860px){
+  main{grid-template-columns:1fr 340px;align-items:start}
+  .cal{grid-column:1}
+  .side{grid-column:2;grid-row:1 / span 2}
+}
+.cal{background:var(--card);border-radius:18px;padding:14px 12px 16px;box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 10px}
+.nav h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;line-height:1}
+.nav button:hover{border-color:var(--ink)}
+.dows,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dows span{font-size:12px;text-align:center;color:var(--mut);padding-bottom:4px}
+.day{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
+  min-height:64px;padding:6px 6px 6px;border-radius:12px;border:1.5px solid transparent;background:var(--mist);text-align:left}
+.day.vazio{visibility:hidden;pointer-events:none}
+.day .n{font-weight:600;font-size:15px;line-height:1}
+.day .s{display:flex;gap:2px;width:100%;justify-content:space-between}
+.day:hover{border-color:var(--ink)}
+.day.passou{opacity:.45}
+.day.hoje .n::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-left:4px;vertical-align:2px;box-shadow:0 0 0 1px var(--ink)}
+.day[aria-pressed="true"]{background:var(--dusk);color:#fff;border-color:var(--dusk)}
+.day[aria-pressed="true"] .g{stroke:#fff}
+.day[aria-pressed="true"] .h{stroke:#fff}
+.day[aria-pressed="true"] .busy .g{fill:var(--rose);stroke:var(--rose)}
+
+/* Sóis */
+svg.sol{display:block;width:100%;height:auto;max-width:20px}
+.g{fill:none;stroke:var(--ink);stroke-width:1.6}
+.h{stroke:var(--ink);stroke-width:1.2;opacity:.6}
+.busy .g{fill:var(--rose);stroke:var(--rose)}
+
+.legenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 4px 0;font-size:13px;color:var(--mut)}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.legenda svg{width:16px;height:16px}
+
+/* Painel do dia */
+.side{display:grid;gap:16px}
+.det{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 1px 0 var(--line)}
+.det h2{margin:0 0 4px;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.vazio-msg{margin:0;color:var(--mut)}
+.slot{display:grid;grid-template-columns:36px 1fr;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
 .slot:first-of-type{border-top:0}
-.slot b{display:inline-block;width:44px}
-.livre{color:var(--ok)}
-.ocup{color:var(--busy)}
-.form{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.form input{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;min-width:0}
-.form input[name=nome]{flex:2 1 120px}
-.form input[name=apto]{flex:1 1 70px}
-.msg{color:var(--busy);font-size:14px;min-height:20px;margin-top:6px}
-dialog{border:1px solid var(--line);border-radius:12px;padding:16px;max-width:320px;width:90%}
-dialog input{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;width:100%;margin:8px 0}
+.slot .gl svg{width:32px;height:32px;max-width:none}
+.slot .when{font-size:14px;color:var(--mut)}
+.slot .who{font-size:18px;font-weight:600;line-height:1.2}
+.slot .who.livre{color:var(--mut);font-weight:400}
+.slot .apt{font-size:15px}
+.slot .acoes{grid-column:2}
+.form{display:grid;grid-template-columns:1fr 92px;gap:8px;margin-top:6px}
+.form input{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-width:0}
+.form input:focus{border-color:var(--ink)}
+.form .pri{grid-column:1 / -1}
+.pri{background:var(--dusk);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:600}
+.pri:hover{background:var(--ink)}
+.ghost{background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600}
+.ghost.perigo{color:var(--rose-ink);border-color:#e9b5be}
+.ghost.perigo:hover{border-color:var(--rose-ink)}
+.msg{color:var(--rose-ink);font-size:14px;min-height:20px;margin-top:6px}
+
+/* Valores */
+.valores{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 1px 0 var(--line)}
+.valores h2{margin:0 0 8px;font-size:18px;font-weight:800}
+.valores dl{margin:0}
+.valores .row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.valores .row:first-of-type{border-top:0}
+.valores dt{font-weight:600}
+.valores dd{margin:0;font-weight:800;font-size:18px;text-align:right}
+.valores .como{grid-column:1 / -1;font-size:14px;color:var(--mut)}
+.valores .nota{margin:8px 0 0;font-size:14px;color:var(--mut)}
+
+/* Login */
+dialog{border:0;border-radius:18px;padding:20px;width:min(92vw,340px);box-shadow:0 20px 60px rgba(29,33,71,.35)}
+dialog::backdrop{background:rgba(29,33,71,.55)}
+dialog h3{margin:0 0 4px;font-size:20px;font-weight:800}
+dialog p{margin:0 0 10px;color:var(--mut);font-size:14px}
+dialog input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+dialog .linha{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+
+@media (prefers-reduced-motion:no-preference){
+  .det{animation:entra .18s ease-out}
+  @keyframes entra{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>Salão de Festas</h1>
-  <button id="btnLogin">Síndico</button>
+
+<header class="top">
+  <div class="top-in">
+    <svg class="logo" viewBox="0 0 44 44" aria-hidden="true">
+      <circle cx="22" cy="24" r="12" fill="#f0b43c"/>
+      <path d="M0 30 Q11 22 22 30 T44 30 V44 H0Z" fill="#1d2147"/>
+      <path d="M0 36 Q14 30 28 36 T44 34 V44 H0Z" fill="#3a4090"/>
+    </svg>
+    <div class="titles">
+      <h1>Salão de festas</h1>
+      <p class="cond">Condomínio Vale do Poente</p>
+    </div>
+    <button class="btn-sind" id="btnLogin" aria-pressed="false">Síndico</button>
+  </div>
 </header>
+
 <main>
-  <div class="aviso">
-    <b>Valores:</b> taxa de uso R$&nbsp;50, cobrada no boleto do condomínio.
-    Mais taxa de limpeza do espaço de R$&nbsp;50, paga direto à pessoa que faz a limpeza.
-    Horários: 12h e 18h. Reservas feitas somente pelo síndico.
+  <section class="cal" aria-label="Calendário de reservas">
+    <div class="nav">
+      <button id="ant" aria-label="Mês anterior">&#8249;</button>
+      <h2 id="titulo" aria-live="polite"></h2>
+      <button id="prox" aria-label="Próximo mês">&#8250;</button>
+    </div>
+    <div class="dows" aria-hidden="true">
+      <span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="legenda">
+      <span><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="g" cx="8" cy="8" r="5.5"/></svg>12h</span>
+      <span><svg viewBox="0 0 16 16" aria-hidden="true"><path class="g" d="M2.5 11a5.5 5.5 0 0 1 11 0z"/><path class="h" d="M1 13.5h14"/></svg>18h</span>
+      <span><svg viewBox="0 0 16 16" aria-hidden="true" class="busy"><circle class="g" cx="8" cy="8" r="5.5"/></svg>Reservado</span>
+    </div>
+  </section>
+
+  <div class="side">
+    <section class="det" id="det" aria-live="polite"></section>
+
+    <section class="valores" aria-label="Valores">
+      <h2>Valores</h2>
+      <dl>
+        <div class="row">
+          <dt>Uso do salão</dt><dd>R$&nbsp;50</dd>
+          <span class="como">Cobrado no boleto do condomínio.</span>
+        </div>
+        <div class="row">
+          <dt>Limpeza do espaço</dt><dd>R$&nbsp;50</dd>
+          <span class="como">Paga direto à pessoa que faz a limpeza.</span>
+        </div>
+      </dl>
+      <p class="nota">As reservas são feitas pelo síndico.</p>
+    </section>
   </div>
-  <div class="nav">
-    <button id="ant" aria-label="Mês anterior">‹</button>
-    <strong id="titulo"></strong>
-    <button id="prox" aria-label="Próximo mês">›</button>
-  </div>
-  <div class="grid" id="dows"></div>
-  <div class="grid" id="grid"></div>
-  <div id="det" hidden></div>
 </main>
 
 <dialog id="dlg">
   <form method="dialog" id="fLogin">
-    <b>Entrar como síndico</b>
-    <input type="password" id="senha" placeholder="Senha" autocomplete="current-password" required>
-    <div class="msg" id="msgLogin"></div>
-    <div style="display:flex;gap:8px;justify-content:flex-end">
-      <button type="button" id="cancelaLogin">Cancelar</button>
+    <h3>Entrar como síndico</h3>
+    <p>Só o síndico cria e cancela reservas.</p>
+    <input type="password" id="senha" placeholder="Senha" autocomplete="current-password" aria-label="Senha" required>
+    <div class="msg" id="msgLogin" role="alert"></div>
+    <div class="linha">
+      <button type="button" class="ghost" id="cancelaLogin">Voltar</button>
       <button class="pri" type="submit">Entrar</button>
     </div>
   </form>
@@ -77,13 +187,19 @@ dialog input{font:inherit;padding:8px;border:1px solid var(--line);border-radius
 
 <script>
 const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const NOMES={'12':'Meio-dia, 12h','18':'Fim de tarde, 18h'};
 const hoje=new Date().toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'});
-let ym=hoje.slice(0,7), reservas=[], sel=null, token=null;
+let ym=hoje.slice(0,7), reservas=[], sel=hoje, token=null;
 try{token=localStorage.getItem('tk')}catch{}
 const $=(id)=>document.getElementById(id);
 const esc=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-$('dows').innerHTML=['D','S','T','Q','Q','S','S'].map(d=>`<div class="dow">${d}</div>`).join('');
+function sol(hr,busy){
+  const c=busy?' busy':'';
+  return hr==='12'
+    ? `<svg class="sol${c}" viewBox="0 0 16 16" aria-hidden="true"><circle class="g" cx="8" cy="8" r="5.5"/></svg>`
+    : `<svg class="sol${c}" viewBox="0 0 16 16" aria-hidden="true"><path class="g" d="M2.5 11a5.5 5.5 0 0 1 11 0z"/><path class="h" d="M1 13.5h14"/></svg>`;
+}
 
 async function api(path,opt={}){
   const h={'content-type':'application/json'};
@@ -91,11 +207,15 @@ async function api(path,opt={}){
   const r=await fetch('/api/'+path,{...opt,headers:h});
   const j=await r.json().catch(()=>({}));
   if(r.status===401&&token){sair();}
-  if(!r.ok)throw new Error(j.erro||'Erro');
+  if(!r.ok)throw new Error(j.erro||'Algo deu errado. Tente de novo.');
   return j;
 }
 function sair(){token=null;try{localStorage.removeItem('tk')}catch{};atualizaBtn();render();}
-function atualizaBtn(){$('btnLogin').textContent=token?'Sair':'Síndico';}
+function atualizaBtn(){
+  const b=$('btnLogin');
+  b.textContent=token?'Sair':'Síndico';
+  b.setAttribute('aria-pressed',token?'true':'false');
+}
 
 async function carrega(){
   try{reservas=(await api('reservas?mes='+ym)).reservas;}catch{reservas=[];}
@@ -105,7 +225,7 @@ const doDia=(d)=>reservas.filter(r=>r.data===d);
 
 function render(){
   const [y,m]=ym.split('-').map(Number);
-  $('titulo').textContent=MESES[m-1]+' '+y;
+  $('titulo').textContent=MESES[m-1]+' de '+y;
   const ini=new Date(Date.UTC(y,m-1,1)).getUTCDay();
   const n=new Date(Date.UTC(y,m,0)).getUTCDate();
   let h='';
@@ -113,8 +233,9 @@ function render(){
   for(let d=1;d<=n;d++){
     const data=`${ym}-${String(d).padStart(2,'0')}`;
     const rs=doDia(data);
-    const chip=(hr)=>`<span class="chip${rs.some(r=>r.horario===hr)?' busy':''}">${hr}h</span>`;
-    h+=`<button class="day${data===hoje?' hoje':''}${data===sel?' sel':''}${data<hoje?' passou':''}" data-d="${data}">${d}${chip('12')}${chip('18')}</button>`;
+    const o12=rs.some(r=>r.horario==='12'), o18=rs.some(r=>r.horario==='18');
+    const label=`${d} de ${MESES[m-1]}: meio-dia ${o12?'reservado':'livre'}, fim de tarde ${o18?'reservado':'livre'}`;
+    h+=`<button class="day${data===hoje?' hoje':''}${data<hoje?' passou':''}" data-d="${data}" aria-pressed="${data===sel}" aria-label="${label}"><span class="n">${d}</span><span class="s">${sol('12',o12)}${sol('18',o18)}</span></button>`;
   }
   $('grid').innerHTML=h;
   $('grid').querySelectorAll('button.day').forEach(b=>b.onclick=()=>{sel=b.dataset.d;render();});
@@ -123,24 +244,30 @@ function render(){
 
 function detalhe(){
   const el=$('det');
-  if(!sel||!sel.startsWith(ym)){el.hidden=true;return;}
-  const [y,m,d]=sel.split('-');
+  if(!sel||!sel.startsWith(ym)){
+    el.innerHTML='<h2>Escolha um dia</h2><p class="vazio-msg">Toque num dia do calendário para ver os horários.</p>';
+    return;
+  }
+  const dt=new Date(sel+'T12:00:00');
+  let titulo=dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  titulo=titulo.charAt(0).toUpperCase()+titulo.slice(1);
   const rs=doDia(sel);
-  let h=`<h2>${d}/${m}/${y}</h2>`;
+  let h=`<h2>${titulo}</h2>`;
   for(const hr of ['12','18']){
     const r=rs.find(x=>x.horario===hr);
-    h+=`<div class="slot"><b>${hr}h</b>`;
+    h+=`<div class="slot"><div class="gl">${sol(hr,!!r)}</div><div><div class="when">${NOMES[hr]}</div>`;
     if(r){
-      h+=`<span class="ocup">${esc(r.nome)} · Apto ${esc(r.apto)}</span>`;
-      if(token)h+=` <button class="del" data-del="${r.id}">Cancelar</button>`;
+      h+=`<div class="who">${esc(r.nome)}</div><div class="apt">Apto ${esc(r.apto)}</div>`;
     }else{
-      h+=`<span class="livre">Livre</span>`;
-      if(token&&sel>=hoje)h+=`<form class="form" data-hr="${hr}"><input name="nome" placeholder="Nome" maxlength="60" required><input name="apto" placeholder="Apto" maxlength="10" required><button class="pri">Reservar</button></form>`;
+      h+=`<div class="who livre">Livre</div>`;
     }
     h+=`</div>`;
+    if(r&&token)h+=`<div class="acoes"><button class="ghost perigo" data-del="${r.id}">Cancelar reserva</button></div>`;
+    if(!r&&token&&sel>=hoje)h+=`<div class="acoes"><form class="form" data-hr="${hr}"><input name="nome" placeholder="Nome" maxlength="60" autocomplete="off" aria-label="Nome" required><input name="apto" placeholder="Apto" maxlength="10" autocomplete="off" aria-label="Apartamento" required><button class="pri">Reservar</button></form></div>`;
+    h+=`</div>`;
   }
-  h+=`<div class="msg" id="msg"></div>`;
-  el.innerHTML=h;el.hidden=false;
+  h+=`<div class="msg" id="msg" role="alert"></div>`;
+  el.innerHTML=h;
   el.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
     if(!confirm('Cancelar esta reserva?'))return;
     try{await api('reservas?id='+b.dataset.del,{method:'DELETE'});await carrega();}
@@ -152,19 +279,21 @@ function detalhe(){
     try{
       await api('reservas',{method:'POST',body:JSON.stringify({data:sel,horario:f.dataset.hr,nome:fd.get('nome'),apto:fd.get('apto')})});
       await carrega();
-    }catch(e){$('msg').textContent=e.message;carrega();}
+    }catch(e){$('msg').textContent=e.message;carrega().then(()=>{const m=$('msg');if(m)m.textContent=e.message;});}
   });
 }
 
 function muda(delta){
   let [y,m]=ym.split('-').map(Number);
   m+=delta;if(m<1){m=12;y--;}if(m>12){m=1;y++;}
-  ym=`${y}-${String(m).padStart(2,'0')}`;sel=null;carrega();
+  ym=`${y}-${String(m).padStart(2,'0')}`;
+  sel=ym===hoje.slice(0,7)?hoje:null;
+  carrega();
 }
 $('ant').onclick=()=>muda(-1);
 $('prox').onclick=()=>muda(1);
 
-$('btnLogin').onclick=()=>{ if(token){sair();return;} $('msgLogin').textContent='';$('senha').value='';$('dlg').showModal(); };
+$('btnLogin').onclick=()=>{ if(token){sair();return;} $('msgLogin').textContent='';$('senha').value='';$('dlg').showModal(); $('senha').focus(); };
 $('cancelaLogin').onclick=()=>$('dlg').close();
 $('fLogin').onsubmit=async(ev)=>{
   ev.preventDefault();
@@ -172,7 +301,7 @@ $('fLogin').onsubmit=async(ev)=>{
     const j=await api('login',{method:'POST',body:JSON.stringify({senha:$('senha').value})});
     token=j.token;try{localStorage.setItem('tk',token)}catch{}
     $('dlg').close();atualizaBtn();render();
-  }catch(e){$('msgLogin').textContent=e.message;}
+  }catch(e){$('msgLogin').textContent=e.message==='Senha errada'?'Senha incorreta. Tente de novo.':e.message;}
 };
 
 atualizaBtn();carrega();
