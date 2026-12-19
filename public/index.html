@@ -44,14 +44,14 @@ main{max-width:960px;margin:0 auto;padding:16px 16px 48px;display:grid;gap:16px}
 .nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;line-height:1}
 .nav button:hover{border-color:var(--ink)}
 .dows,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.dows span{font-size:12px;text-align:center;color:var(--mut);padding-bottom:4px}
+.dows span{font-size:13px;text-align:center;color:var(--mut);padding-bottom:4px}
 .day{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
-  min-height:64px;padding:6px 6px 6px;border-radius:12px;border:1.5px solid transparent;background:var(--mist);text-align:left}
+  min-height:68px;padding:8px 7px;border-radius:12px;border:1.5px solid transparent;background:var(--mist);text-align:left}
 .day.vazio{visibility:hidden;pointer-events:none}
-.day .n{font-weight:600;font-size:15px;line-height:1}
+.day .n{font-weight:600;font-size:16px;line-height:1;font-variant-numeric:tabular-nums}
 .day .s{display:flex;gap:2px;width:100%;justify-content:space-between}
 .day:hover{border-color:var(--ink)}
-.day.passou{opacity:.45}
+.day.passou{opacity:.62}
 .day.hoje .n::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-left:4px;vertical-align:2px;box-shadow:0 0 0 1px var(--ink)}
 .day[aria-pressed="true"]{background:var(--dusk);color:#fff;border-color:var(--dusk)}
 .day[aria-pressed="true"] .g{stroke:#fff}
@@ -106,7 +106,7 @@ svg.sol{display:block;width:100%;height:auto;max-width:20px}
 /* Login */
 dialog{border:0;border-radius:18px;padding:20px;width:min(92vw,340px);box-shadow:0 20px 60px rgba(29,33,71,.35)}
 dialog::backdrop{background:rgba(29,33,71,.55)}
-dialog h3{margin:0 0 4px;font-size:20px;font-weight:800}
+dialog h2{margin:0 0 4px;font-size:20px;font-weight:800}
 dialog p{margin:0 0 10px;color:var(--mut);font-size:14px}
 dialog input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
 dialog .linha{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
@@ -174,7 +174,7 @@ dialog .linha{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 
 <dialog id="dlg">
   <form method="dialog" id="fLogin">
-    <h3>Entrar como síndico</h3>
+    <h2>Entrar como síndico</h2>
     <p>Só o síndico cria e cancela reservas.</p>
     <input type="password" id="senha" placeholder="Senha" autocomplete="current-password" aria-label="Senha" required>
     <div class="msg" id="msgLogin" role="alert"></div>
