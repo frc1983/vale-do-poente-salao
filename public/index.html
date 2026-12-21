@@ -28,11 +28,14 @@ button{cursor:pointer}
 .titles{flex:1;min-width:0}
 h1{margin:0;font-weight:800;font-size:26px;line-height:1.05;letter-spacing:-.02em;font-variation-settings:"opsz" 48}
 .cond{margin:3px 0 0;font-size:14px;color:#c9cdf0}
-.btn-sind{border:1.5px solid #8f95d6;background:transparent;color:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px}
-.btn-sind[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn-sind{border:0;background:var(--gold);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.btn-sind[hidden]{display:none}
+.rodape{max-width:960px;margin:0 auto;padding:0 16px 32px;text-align:center}
+.link-sind{background:none;border:0;padding:12px;color:var(--mut);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.link-sind:hover{color:var(--ink)}
 
 /* Corpo */
-main{max-width:960px;margin:0 auto;padding:16px 16px 48px;display:grid;gap:16px}
+main{max-width:960px;margin:0 auto;padding:16px 16px 24px;display:grid;gap:16px}
 @media (min-width:860px){
   main{grid-template-columns:1fr 340px;align-items:start}
   .cal{grid-column:1}
@@ -41,25 +44,37 @@ main{max-width:960px;margin:0 auto;padding:16px 16px 48px;display:grid;gap:16px}
 .cal{background:var(--card);border-radius:18px;padding:14px 12px 16px;box-shadow:0 1px 0 var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 10px}
 .nav h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
-.nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;line-height:1}
+.nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;padding:0}
+.nav button svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .nav button:hover{border-color:var(--ink)}
 .dows,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.grid{transition:opacity .15s}
+.grid[aria-busy="true"]{opacity:.35;pointer-events:none}
+.grid.sem .s{visibility:hidden}
 .dows span{font-size:13px;text-align:center;color:var(--mut);padding-bottom:4px}
 .day{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
   min-height:68px;padding:8px 7px;border-radius:12px;border:1.5px solid transparent;background:var(--mist);text-align:left}
 .day.vazio{visibility:hidden;pointer-events:none}
 .day .n{font-weight:600;font-size:16px;line-height:1;font-variant-numeric:tabular-nums}
 .day .s{display:flex;gap:2px;width:100%;justify-content:space-between}
+.day.lotado{background:#fbe1e6}
+.day.lotado .n::before{content:"Lotado";position:absolute;top:9px;right:7px;font-size:10px;font-weight:600;color:var(--rose-ink);letter-spacing:.02em}
+.day.lotado[aria-pressed="true"] .n::before{color:#ffc9d3}
+@media (max-width:859px){.day.lotado .n::before{content:none}}
 .day:hover{border-color:var(--ink)}
 .day.passou{opacity:.62}
-.day.hoje .n::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-left:4px;vertical-align:2px;box-shadow:0 0 0 1px var(--ink)}
+.day.hoje{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
 .day[aria-pressed="true"]{background:var(--dusk);color:#fff;border-color:var(--dusk)}
 .day[aria-pressed="true"] .g{stroke:#fff}
 .day[aria-pressed="true"] .h{stroke:#fff}
 .day[aria-pressed="true"] .busy .g{fill:var(--rose);stroke:var(--rose)}
 
 /* Sóis */
-svg.sol{display:block;width:100%;height:auto;max-width:20px}
+svg.sol{display:block;flex:none;width:20px;height:20px}
+@media (max-width:520px){
+  .day{min-height:60px;padding:7px 5px}
+  svg.sol{width:15px;height:15px}
+}
 .g{fill:none;stroke:var(--ink);stroke-width:1.6}
 .h{stroke:var(--ink);stroke-width:1.2;opacity:.6}
 .busy .g{fill:var(--rose);stroke:var(--rose)}
@@ -67,6 +82,7 @@ svg.sol{display:block;width:100%;height:auto;max-width:20px}
 .legenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 4px 0;font-size:13px;color:var(--mut)}
 .legenda span{display:inline-flex;align-items:center;gap:6px}
 .legenda svg{width:16px;height:16px}
+.legenda .par{gap:2px}
 
 /* Painel do dia */
 .side{display:grid;gap:16px}
@@ -90,7 +106,12 @@ svg.sol{display:block;width:100%;height:auto;max-width:20px}
 .ghost{background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600}
 .ghost.perigo{color:var(--rose-ink);border-color:#e9b5be}
 .ghost.perigo:hover{border-color:var(--rose-ink)}
-.msg{color:var(--rose-ink);font-size:14px;min-height:20px;margin-top:6px}
+.msg{color:var(--rose-ink);font-size:14px;margin-top:6px}
+.msg:empty{display:none}
+.erro{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 4px 10px;padding:10px 12px;border-radius:10px;background:#fbe1e6;color:var(--rose-ink);font-size:14px}
+.erro[hidden]{display:none}
+.erro button{flex:none}
+.dica{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 
 /* Valores */
 .valores{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 1px 0 var(--line)}
@@ -104,12 +125,14 @@ svg.sol{display:block;width:100%;height:auto;max-width:20px}
 .valores .nota{margin:8px 0 0;font-size:14px;color:var(--mut)}
 
 /* Login */
-dialog{border:0;border-radius:18px;padding:20px;width:min(92vw,340px);box-shadow:0 20px 60px rgba(29,33,71,.35)}
+dialog{border:0;color:var(--ink);border-radius:18px;padding:20px;width:min(92vw,340px);box-shadow:0 20px 60px rgba(29,33,71,.35)}
 dialog::backdrop{background:rgba(29,33,71,.55)}
 dialog h2{margin:0 0 4px;font-size:20px;font-weight:800}
 dialog p{margin:0 0 10px;color:var(--mut);font-size:14px}
 dialog input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
 dialog .linha{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.pri.perigo{background:var(--rose-ink)}
+.pri.perigo:hover{background:#8a1c31}
 
 @media (prefers-reduced-motion:no-preference){
   .det{animation:entra .18s ease-out}
@@ -130,25 +153,26 @@ dialog .linha{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
       <h1>Salão de festas</h1>
       <p class="cond">Condomínio Vale do Poente</p>
     </div>
-    <button class="btn-sind" id="btnLogin" aria-pressed="false">Síndico</button>
+    <button class="btn-sind" id="btnSair" hidden>Síndico · Sair</button>
   </div>
 </header>
 
 <main>
   <section class="cal" aria-label="Calendário de reservas">
     <div class="nav">
-      <button id="ant" aria-label="Mês anterior">&#8249;</button>
+      <button id="ant" aria-label="Mês anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
       <h2 id="titulo" aria-live="polite"></h2>
-      <button id="prox" aria-label="Próximo mês">&#8250;</button>
+      <button id="prox" aria-label="Próximo mês"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button>
     </div>
     <div class="dows" aria-hidden="true">
       <span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="erro" id="erro" role="alert" hidden><span>Não foi possível carregar as reservas.</span><button class="ghost" id="tentar">Tentar de novo</button></div>
+    <div class="grid" id="grid" aria-busy="true"></div>
     <div class="legenda">
       <span><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="g" cx="8" cy="8" r="5.5"/></svg>12h</span>
       <span><svg viewBox="0 0 16 16" aria-hidden="true"><path class="g" d="M2.5 11a5.5 5.5 0 0 1 11 0z"/><path class="h" d="M1 13.5h14"/></svg>18h</span>
-      <span><svg viewBox="0 0 16 16" aria-hidden="true" class="busy"><circle class="g" cx="8" cy="8" r="5.5"/></svg>Reservado</span>
+      <span class="par"><svg viewBox="0 0 16 16" aria-hidden="true" class="busy"><circle class="g" cx="8" cy="8" r="5.5"/></svg><svg viewBox="0 0 16 16" aria-hidden="true" class="busy"><path class="g" d="M2.5 11a5.5 5.5 0 0 1 11 0z"/><path class="h" d="M1 13.5h14"/></svg>&nbsp;Reservado</span>
     </div>
   </section>
 
@@ -172,6 +196,10 @@ dialog .linha{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
   </div>
 </main>
 
+<footer class="rodape">
+  <button class="link-sind" id="btnLogin">Acesso do síndico</button>
+</footer>
+
 <dialog id="dlg">
   <form method="dialog" id="fLogin">
     <h2>Entrar como síndico</h2>
@@ -185,11 +213,22 @@ dialog .linha{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
   </form>
 </dialog>
 
+<dialog id="dlgCancela">
+  <form method="dialog">
+    <h2>Cancelar reserva?</h2>
+    <p id="txtCancela"></p>
+    <div class="linha">
+      <button value="nao" class="ghost">Manter</button>
+      <button value="sim" class="pri perigo">Cancelar reserva</button>
+    </div>
+  </form>
+</dialog>
+
 <script>
 const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const NOMES={'12':'Meio-dia, 12h','18':'Fim de tarde, 18h'};
 const hoje=new Date().toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'});
-let ym=hoje.slice(0,7), reservas=[], sel=hoje, token=null;
+let ym=hoje.slice(0,7), reservas=[], sel=hoje, token=null, falhou=false, pedido=0;
 try{token=localStorage.getItem('tk')}catch{}
 const $=(id)=>document.getElementById(id);
 const esc=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -212,13 +251,20 @@ async function api(path,opt={}){
 }
 function sair(){token=null;try{localStorage.removeItem('tk')}catch{};atualizaBtn();render();}
 function atualizaBtn(){
-  const b=$('btnLogin');
-  b.textContent=token?'Sair':'Síndico';
-  b.setAttribute('aria-pressed',token?'true':'false');
+  $('btnSair').hidden=!token;
+  $('btnLogin').hidden=!!token;
 }
 
 async function carrega(){
-  try{reservas=(await api('reservas?mes='+ym)).reservas;}catch{reservas=[];}
+  const meu=++pedido;
+  $('grid').setAttribute('aria-busy','true');
+  let rs=[],erro=false;
+  try{rs=(await api('reservas?mes='+ym)).reservas||[];}catch{erro=true;}
+  if(meu!==pedido)return;
+  reservas=rs;falhou=erro;
+  $('erro').hidden=!erro;
+  $('grid').setAttribute('aria-busy','false');
+  $('grid').classList.toggle('sem',erro);
   render();
 }
 const doDia=(d)=>reservas.filter(r=>r.data===d);
@@ -228,14 +274,15 @@ function render(){
   $('titulo').textContent=MESES[m-1]+' de '+y;
   const ini=new Date(Date.UTC(y,m-1,1)).getUTCDay();
   const n=new Date(Date.UTC(y,m,0)).getUTCDate();
+  const foco=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#grid');
   let h='';
   for(let i=0;i<ini;i++)h+='<div class="day vazio"></div>';
   for(let d=1;d<=n;d++){
     const data=`${ym}-${String(d).padStart(2,'0')}`;
     const rs=doDia(data);
     const o12=rs.some(r=>r.horario==='12'), o18=rs.some(r=>r.horario==='18');
-    const label=`${d} de ${MESES[m-1]}: meio-dia ${o12?'reservado':'livre'}, fim de tarde ${o18?'reservado':'livre'}`;
-    h+=`<button class="day${data===hoje?' hoje':''}${data<hoje?' passou':''}" data-d="${data}" aria-pressed="${data===sel}" aria-label="${label}"><span class="n">${d}</span><span class="s">${sol('12',o12)}${sol('18',o18)}</span></button>`;
+    const label=falhou?`${d} de ${MESES[m-1]}`:`${d} de ${MESES[m-1]}: meio-dia ${o12?'reservado':'livre'}, fim de tarde ${o18?'reservado':'livre'}`;
+    h+=`<button class="day${data===hoje?' hoje':''}${data<hoje?' passou':''}${o12&&o18?' lotado':''}" data-d="${data}" aria-pressed="${data===sel}" aria-label="${label}"><span class="n">${d}</span><span class="s">${sol('12',o12)}${sol('18',o18)}</span></button>`;
   }
   $('grid').innerHTML=h;
   $('grid').querySelectorAll('button.day').forEach(b=>b.onclick=()=>{
@@ -245,8 +292,20 @@ function render(){
       $('det').scrollIntoView({behavior:reduz?'auto':'smooth',block:'start'});
     }
   });
+  if(foco){const b=$('grid').querySelector(`[data-d="${sel}"]`);if(b)b.focus();}
   detalhe();
 }
+
+// Setas do teclado movem entre os dias
+$('grid').addEventListener('keydown',ev=>{
+  const passo={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[ev.key];
+  if(!passo)return;
+  const dias=[...$('grid').querySelectorAll('button.day')];
+  const i=dias.indexOf(document.activeElement);
+  if(i<0)return;
+  const alvo=dias[i+passo];
+  if(alvo){ev.preventDefault();alvo.focus();}
+});
 
 function detalhe(){
   const el=$('det');
@@ -259,6 +318,10 @@ function detalhe(){
   titulo=titulo.charAt(0).toUpperCase()+titulo.slice(1);
   const rs=doDia(sel);
   let h=`<h2>${titulo}</h2>`;
+  if(falhou){
+    el.innerHTML=h+'<p class="vazio-msg">Não foi possível ver os horários agora.</p>';
+    return;
+  }
   for(const hr of ['12','18']){
     const r=rs.find(x=>x.horario===hr);
     h+=`<div class="slot"><div class="gl">${sol(hr,!!r)}</div><div><div class="when">${NOMES[hr]}</div>`;
@@ -272,10 +335,12 @@ function detalhe(){
     if(!r&&token&&sel>=hoje)h+=`<div class="acoes"><form class="form" data-hr="${hr}"><input name="nome" placeholder="Nome" maxlength="60" autocomplete="off" aria-label="Nome" required><input name="apto" placeholder="Apto" maxlength="10" autocomplete="off" aria-label="Apartamento" required><button class="pri">Reservar</button></form></div>`;
     h+=`</div>`;
   }
+  if(!token&&sel>=hoje&&rs.length<2)h+=`<p class="dica">Quer um horário livre? Fale com o síndico.</p>`;
   h+=`<div class="msg" id="msg" role="alert"></div>`;
   el.innerHTML=h;
   el.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
-    if(!confirm('Cancelar esta reserva?'))return;
+    const r=reservas.find(x=>String(x.id)===b.dataset.del);
+    if(!(await confirma(r)))return;
     try{await api('reservas?id='+b.dataset.del,{method:'DELETE'});await carrega();}
     catch(e){$('msg').textContent=e.message;}
   });
@@ -289,6 +354,14 @@ function detalhe(){
   });
 }
 
+function confirma(r){
+  const d=$('dlgCancela');
+  $('txtCancela').textContent=r?`${r.nome}, apto ${r.apto}, ${NOMES[r.horario].toLowerCase()}.`:'';
+  d.returnValue='';
+  d.showModal();
+  return new Promise(ok=>d.addEventListener('close',()=>ok(d.returnValue==='sim'),{once:true}));
+}
+
 function muda(delta){
   let [y,m]=ym.split('-').map(Number);
   m+=delta;if(m<1){m=12;y--;}if(m>12){m=1;y++;}
@@ -299,7 +372,9 @@ function muda(delta){
 $('ant').onclick=()=>muda(-1);
 $('prox').onclick=()=>muda(1);
 
-$('btnLogin').onclick=()=>{ if(token){sair();return;} $('msgLogin').textContent='';$('senha').value='';$('dlg').showModal(); $('senha').focus(); };
+$('tentar').onclick=()=>carrega();
+$('btnSair').onclick=()=>sair();
+$('btnLogin').onclick=()=>{ $('msgLogin').textContent='';$('senha').value='';$('dlg').showModal(); $('senha').focus(); };
 $('cancelaLogin').onclick=()=>$('dlg').close();
 $('fLogin').onsubmit=async(ev)=>{
   ev.preventDefault();
